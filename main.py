@@ -34,8 +34,10 @@ else:
                 if user is None:
                     st.error("Could not load account details.")
                 else:
-                    log_in(user[1], user[3])      # the username and role stored in the database
+                    log_in(user[1], user[3])
                     st.rerun()
+            else:                  
+                st.error(message)  
 
     with register_tab:
         with st.form("register_form"):
