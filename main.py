@@ -31,10 +31,11 @@ else:
             ok, message = login_user(conn, username, password)
             if ok:
                 user = get_user(conn, username.strip())
-                log_in(user[1], user[3])          # the username and role stored in the database
-                st.rerun()
-            else:
-                st.error(message)
+                if user is None:
+                    st.error("Could not load account details.")
+                else:
+                    log_in(user[1], user[3])      # the username and role stored in the database
+                    st.rerun()
 
     with register_tab:
         with st.form("register_form"):

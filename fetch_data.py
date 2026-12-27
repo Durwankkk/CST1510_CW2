@@ -10,14 +10,14 @@ PARAMS = {"format": "geojson", "minmagnitude": 2.5, "limit": 500}
 RECORDS_KEY = "features"          # the key that holds the list of records (None if the reply is already a list)
 
 RENAME = {
-    "properties_mag": "mag",
+    "properties_mag": "magnitude",
     "properties_place": "place",
     "properties_time": "time",
 }                       # ugly column name -> short column name
-KEEP = ["mag", "place", "time"]                         # the columns you want, e.g. ["country", "continent", "cases"]
-MUST_HAVE = ["mag", "place"]    
+KEEP = ["magnitude", "place", "time"]                         # the columns you want, e.g. ["country", "continent", "cases"]
+MUST_HAVE = ["magnitude", "place"]    
 
-RAW_FILE = Path.cwd() / "DATA" / "raw.csv"
+RAW_FILE = Path(__file__).parent / "DATA" / "raw.csv"
 
 
 # ---- The functions ----------------------------------------------------------
